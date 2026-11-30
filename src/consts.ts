@@ -642,9 +642,10 @@ export const LEVER_POSTS: Record<string, LeverPosts> = {
 		facebook: 'https://www.facebook.com/reel/1022559224245375/',
 		google: 'https://local.google.com/place?id=8907758318961936231&use=posts&lpsid=CAIQACoeChxtc3BfaDpaWlFFMDN0bTJrUjVnakktdnRodi1n',
 	},
-	// Nov 2026 industry lever (refresh). Facebook post went out 12 Nov 2026, 7:36am NZ (read via the Page feed).
+	// Nov 2026 industry lever (refresh). Facebook 4:5 video posted 30 Nov 2026, 9:09pm NZ
+	// (replaces the 12 Nov text-only post as the page's Facebook link).
 	'how-do-mortgage-brokers-get-paid-nz-2': {
-		facebook: 'https://www.facebook.com/122126666211304620/posts/122127326661304620',
+		facebook: 'https://www.facebook.com/reel/980967734769665/',
 		// YouTube and GBP posted 13 Nov 2026, 8:40pm NZ.
 		youtubeId: 'DoABoqRbFX0',
 		google: 'https://local.google.com/place?id=8907758318961936231&use=posts&lpsid=CAIQACoeChxtc3BfaDpFN3FEaV9ocjRIWDJManhWb0NxcTJ3',
