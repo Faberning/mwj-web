@@ -3,16 +3,14 @@ import { createMimeMessage, Mailbox } from 'mimetext/browser';
 
 const JSON_HEADERS = { 'content-type': 'application/json' };
 const FROM_ADDRESS = 'leads@mortgageswithjj.co.nz';
-// Contact-form leads come straight to Eko Media (Freddie, 1 Dec 2026). freddieberning1 stays
-// on as a backup copy until a live test confirms the Eko Media copy arrives; then drop it.
-const NOTIFY_ADDRESS = 'freddie@ekomedia.co.nz';
-const BACKUP_NOTIFY_ADDRESS = 'freddieberning1@gmail.com';
-const LEAD_NOTIFY_ADDRESSES = [NOTIFY_ADDRESS, BACKUP_NOTIFY_ADDRESS];
-// QR business card shares go to the site-form inbox AND straight to JJ (Freddie, 27 Nov 2026).
+// Contact-form leads go straight to JJ with a copy to the site-form inbox (Freddie, 1 Dec 2026).
 // Every address here must be in wrangler.toml allowed_destination_addresses and be a
-// verified Email Routing destination, or that one send is refused.
+// verified Email Routing destination, or that one send is refused (the other still goes).
+const NOTIFY_ADDRESS = 'freddieberning1@gmail.com';
 const JJ_ADDRESS = 'jj@mortgagedesign.co.nz';
-const CARD_NOTIFY_ADDRESSES = [...LEAD_NOTIFY_ADDRESSES, JJ_ADDRESS];
+const LEAD_NOTIFY_ADDRESSES = [JJ_ADDRESS, NOTIFY_ADDRESS];
+// QR business card shares go to the same two inboxes (Freddie, 27 Nov 2026).
+const CARD_NOTIFY_ADDRESSES = LEAD_NOTIFY_ADDRESSES;
 
 function isValidEmail(value) {
 	return typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -59,7 +57,7 @@ async function sendNotification(env, { subject, lines, to = LEAD_NOTIFY_ADDRESSE
 }
 
 /**
- * Validates, honeypot-checks, and emails the lead to Eko Media (plus a backup copy) via
+ * Validates, honeypot-checks, and emails the lead to JJ and the site-form inbox via
  * the Cloudflare Email Routing send_email binding — no third-party API, no secrets.
  */
 async function handleContactSubmit(request, env) {
