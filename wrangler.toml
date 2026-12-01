@@ -16,4 +16,4 @@ binding = "ASSETS"
 # Keep in step with NOTIFY_ADDRESS / CARD_NOTIFY_ADDRESSES in worker/index.js.
 [[send_email]]
 name = "SEND_EMAIL"
-allowed_destination_addresses = ["freddieberning1@gmail.com", "jj@mortgagedesign.co.nz"]
+allowed_destination_addresses = ["freddie@ekomedia.co.nz", "freddieberning1@gmail.com", "jj@mortgagedesign.co.nz"]

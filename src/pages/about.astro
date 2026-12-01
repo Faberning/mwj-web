@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Schema from '../components/Schema.astro';
 import Base from '../layouts/Base.astro';
 import jjPortrait from '../assets/images/jj-portrait.jpg';
-import { ADVISER, BUSINESS, LICENSEE, SITE_URL, WHO_I_WORK_WITH } from '../consts';
+import { ADVISER, BUSINESS, CONTACT_FORM_HREF, LICENSEE, SITE_URL, WHO_I_WORK_WITH } from '../consts';
 
 const title = 'About JJ van der Westhuizen, Mortgage Adviser, Orewa';
 const description = `Meet ${ADVISER.name}, ${ADVISER.title} in ${BUSINESS.address.suburb}: ${ADVISER.commercialBankingYears} years in commercial banking and six years advising Kiwis on home loans.`;
@@ -112,7 +112,7 @@ const description = `Meet ${ADVISER.name}, ${ADVISER.title} in ${BUSINESS.addres
 			<h2>Ready for a no-pressure conversation?</h2>
 			<p>30 minutes. No cost. No obligation. Just a clear answer on what is possible and what to do next.</p>
 			<div class="row">
-				<a class="btn btn-gold" href={`mailto:${BUSINESS.email}`}>Talk to JJ <span class="arrow">→</span></a>
+				<a class="btn btn-gold" href={CONTACT_FORM_HREF}>Talk to JJ <span class="arrow">→</span></a>
 				<a class="btn btn-ghost" href={`tel:${BUSINESS.phoneE164}`}>Or call {BUSINESS.phoneDisplay}</a>
 			</div>
 		</div>

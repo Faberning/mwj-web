@@ -277,6 +277,45 @@ header.site {
 		display: none;
 	}
 }
+.brand {
+	white-space: nowrap;
+}
+.nav-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.nav-phone-short {
+	display: none;
+}
+.btn.nav-cta {
+	padding: 0.6em 1.15em;
+	font-size: 0.9rem;
+	white-space: nowrap;
+}
+@media (max-width: 560px) {
+	.nav-phone-num {
+		display: none;
+	}
+	.nav-phone-short {
+		display: inline;
+	}
+	.nav-actions {
+		gap: 8px;
+	}
+	.brand {
+		font-size: 1.05rem;
+	}
+}
+@media (max-width: 420px) {
+	.brand .brand-text {
+		display: none;
+	}
+}
+/* Clear the sticky header when a CTA jumps to the contact form. */
+#contact-form {
+	scroll-margin-top: 80px;
+}
 
 /* hero */
 .hero {
