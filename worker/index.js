@@ -1,14 +1,16 @@
 import { EmailMessage } from 'cloudflare:email';
-import { createMimeMessage } from 'mimetext/browser';
+import { createMimeMessage, Mailbox } from 'mimetext/browser';
 
 const JSON_HEADERS = { 'content-type': 'application/json' };
 const FROM_ADDRESS = 'leads@mortgageswithjj.co.nz';
-const NOTIFY_ADDRESS = 'freddieberning1@gmail.com';
-// QR business card shares go to the site-form inbox AND straight to JJ (Freddie, 27 Nov 2026).
+// Contact-form leads go straight to JJ with a copy to the site-form inbox (Freddie, 1 Dec 2026).
 // Every address here must be in wrangler.toml allowed_destination_addresses and be a
-// verified Email Routing destination, or that one send is refused.
+// verified Email Routing destination, or that one send is refused (the other still goes).
+const NOTIFY_ADDRESS = 'freddieberning1@gmail.com';
 const JJ_ADDRESS = 'jj@mortgagedesign.co.nz';
-const CARD_NOTIFY_ADDRESSES = [NOTIFY_ADDRESS, JJ_ADDRESS];
+const LEAD_NOTIFY_ADDRESSES = [JJ_ADDRESS, NOTIFY_ADDRESS];
+// QR business card shares go to the same two inboxes (Freddie, 27 Nov 2026).
+const CARD_NOTIFY_ADDRESSES = LEAD_NOTIFY_ADDRESSES;
 
 function isValidEmail(value) {
 	return typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -19,7 +21,7 @@ function headerSafe(value) {
 	return String(value).replace(/[\r\n]+/g, ' ').trim();
 }
 
-async function sendNotification(env, { subject, lines, to = [NOTIFY_ADDRESS] }) {
+async function sendNotification(env, { subject, lines, to = LEAD_NOTIFY_ADDRESSES, replyTo }) {
 	// One email per recipient so each stands alone: all are attempted, each failure is
 	// logged, and the caller only sees an error when no copy went out at all.
 	const results = await Promise.allSettled(
@@ -28,6 +30,15 @@ async function sendNotification(env, { subject, lines, to = [NOTIFY_ADDRESS] }) 
 			msg.setSender({ name: 'Mortgages with JJ — Website', addr: FROM_ADDRESS });
 			msg.setRecipient(addr);
 			msg.setSubject(headerSafe(subject));
+			// Hitting Reply answers the visitor directly instead of the no-reply leads@ sender.
+			// Never let a bad Reply-To stop the lead itself from going out.
+			if (replyTo && isValidEmail(replyTo)) {
+				try {
+					msg.setHeader('Reply-To', new Mailbox(headerSafe(replyTo)));
+				} catch (err) {
+					console.log(JSON.stringify({ event: 'reply_to_skipped', error: String(err) }));
+				}
+			}
 			msg.addMessage({
 				contentType: 'text/plain',
 				data: lines.join('\n'),
@@ -46,7 +57,7 @@ async function sendNotification(env, { subject, lines, to = [NOTIFY_ADDRESS] }) 
 }
 
 /**
- * Validates, honeypot-checks, and emails the lead to freddieberning1@gmail.com via
+ * Validates, honeypot-checks, and emails the lead to JJ and the site-form inbox via
  * the Cloudflare Email Routing send_email binding — no third-party API, no secrets.
  */
 async function handleContactSubmit(request, env) {
@@ -80,6 +91,7 @@ async function handleContactSubmit(request, env) {
 	try {
 		await sendNotification(env, {
 			subject: `New contact form lead — ${name}`,
+			replyTo: email,
 			lines: [
 				'New submission from the mortgageswithjj.co.nz contact form.',
 				'',

@@ -28,6 +28,10 @@ export const PROCESS_STEPS = [
 	},
 ] as const;
 
+// Every "Talk to JJ" style call to action goes straight to the on-site form (never a
+// mailto: or a scroll to another button), so a visitor is one tap from sending a message.
+export const CONTACT_FORM_HREF = '/contact/#contact-form';
+
 export const BUSINESS = {
 	name: SITE_NAME,
 	phoneDisplay: '027 336 3000',

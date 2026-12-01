@@ -1,5 +1,5 @@
 ---
-import { BUSINESS } from '../consts';
+import { BUSINESS, CONTACT_FORM_HREF } from '../consts';
 
 interface Props {
 	heading?: string;
@@ -19,7 +19,7 @@ const {
 		<h2>{heading}</h2>
 		<p>{body}</p>
 		<div class="row">
-			<a class="btn btn-gold" href={`mailto:${BUSINESS.email}`}>{primaryLabel} <span class="arrow">→</span></a>
+			<a class="btn btn-gold" href={CONTACT_FORM_HREF}>{primaryLabel} <span class="arrow">→</span></a>
 			<a class="btn btn-ghost" href={`tel:${BUSINESS.phoneE164}`}>Or call {BUSINESS.phoneDisplay}</a>
 		</div>
 	</div>

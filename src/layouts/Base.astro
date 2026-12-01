@@ -2,7 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import logo from '../assets/images/logo.png';
 import shareImageSrc from '../assets/images/video-poster.jpg';
-import { ADVISER, AREAS, BUSINESS, GOOGLE_REVIEWS_URL, LICENSEE, SAME_AS, SERVICES, SITE_NAME, SITE_URL } from '../consts';
+import { ADVISER, AREAS, BUSINESS, CONTACT_FORM_HREF, GOOGLE_REVIEWS_URL, LICENSEE, SAME_AS, SERVICES, SITE_NAME, SITE_URL } from '../consts';
 import '../styles/global.css';
 
 interface Props {
@@ -111,12 +111,17 @@ const navLinks = isHome
 						height={34}
 						loading="eager"
 					/>
-					 Mortgages with <b>JJ</b>
+					<span class="brand-text">Mortgages with <b>JJ</b></span>
 				</a>
 				<nav class="nav-links">
 					{navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
 				</nav>
-				<a class="nav-phone" href={`tel:${BUSINESS.phoneE164}`}>{BUSINESS.phoneDisplay}</a>
+				<div class="nav-actions">
+					<a class="nav-phone" href={`tel:${BUSINESS.phoneE164}`} aria-label={`Call JJ on ${BUSINESS.phoneDisplay}`}>
+						<span class="nav-phone-num">{BUSINESS.phoneDisplay}</span><span class="nav-phone-short">Call</span>
+					</a>
+					<a class="btn btn-gold nav-cta" href={CONTACT_FORM_HREF}>Talk to JJ</a>
+				</div>
 			</div>
 		</header>
 
@@ -152,7 +157,7 @@ const navLinks = isHome
 						<a href="/first-home-buyer-guide/">First Home Buyer Guide</a>
 						<a href="/blog/">Blog</a>
 						<a href={`tel:${BUSINESS.phoneE164}`}>{BUSINESS.phoneDisplay}</a>
-						<a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
+						<a href={CONTACT_FORM_HREF}>Send JJ a message</a>
 					</div>
 					<div class="foot-col">
 						<h4>Follow</h4>

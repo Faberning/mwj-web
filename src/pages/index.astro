@@ -6,7 +6,7 @@ import guideCover from '../assets/images/guide-cover.jpg';
 import heroSky from '../assets/images/hero-sky.jpg';
 import jjPortrait from '../assets/images/jj-portrait.jpg';
 import videoPoster from '../assets/images/video-poster.jpg';
-import { ADVISER, AREAS, BUSINESS, FAQ_ENTRIES, GOOGLE_REVIEWS_URL, STATS, VIDEO } from '../consts';
+import { ADVISER, AREAS, BUSINESS, CONTACT_FORM_HREF, FAQ_ENTRIES, GOOGLE_REVIEWS_URL, STATS, VIDEO } from '../consts';
 
 const title = 'Mortgages with JJ — First Home Buyers, Orewa & NZ-wide';
 const description =
@@ -42,7 +42,7 @@ const ctaBackground = `linear-gradient(rgba(31,45,61,.84),rgba(31,45,61,.93)),ur
 					properly, and with main banks you pay nothing for the advice.
 				</p>
 				<div class="hero-cta" data-anim>
-					<a class="btn btn-gold" href="#contact">Talk to JJ <span class="arrow">→</span></a>
+					<a class="btn btn-gold" href={CONTACT_FORM_HREF}>Talk to JJ <span class="arrow">→</span></a>
 					<a class="btn btn-ghost" href="#calc">Try the calculator</a>
 				</div>
 			</div>
@@ -118,7 +118,7 @@ const ctaBackground = `linear-gradient(rgba(31,45,61,.84),rgba(31,45,61,.93)),ur
 					pressure, no jargon, no obligation.
 				</p>
 				<div style="margin-top:2em;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-					<a class="btn btn-ghost" href="#contact">Talk to JJ <span class="arrow">→</span></a>
+					<a class="btn btn-ghost" href={CONTACT_FORM_HREF}>Talk to JJ <span class="arrow">→</span></a>
 					<a class="more" href="/about/">Read my full story <span class="arrow">→</span></a>
 				</div>
 			</div>
@@ -415,7 +415,7 @@ const ctaBackground = `linear-gradient(rgba(31,45,61,.84),rgba(31,45,61,.93)),ur
 						<div class="r"><span>Total repaid</span><span id="rTot">$0</span></div>
 						<div class="r"><span>Total interest</span><span id="rInt">$0</span></div>
 					</div>
-					<div class="cta"><a class="btn btn-gold" href="#contact">Talk through your real numbers <span class="arrow">→</span></a></div>
+					<div class="cta"><a class="btn btn-gold" href={CONTACT_FORM_HREF}>Talk through your real numbers <span class="arrow">→</span></a></div>
 				</div>
 			</div>
 			<p class="calc-note">
@@ -522,7 +522,7 @@ const ctaBackground = `linear-gradient(rgba(31,45,61,.84),rgba(31,45,61,.93)),ur
 			<h2>Ready for a no-pressure conversation?</h2>
 			<p>30 minutes. No cost. No obligation. Just a clear answer on what is possible and what to do next.</p>
 			<div class="row">
-				<a class="btn btn-gold" href={`mailto:${BUSINESS.email}`}>Talk to JJ <span class="arrow">→</span></a>
+				<a class="btn btn-gold" href={CONTACT_FORM_HREF}>Talk to JJ <span class="arrow">→</span></a>
 				<a class="btn btn-ghost" href={`tel:${BUSINESS.phoneE164}`}>Or call {BUSINESS.phoneDisplay}</a>
 			</div>
 		</div>
