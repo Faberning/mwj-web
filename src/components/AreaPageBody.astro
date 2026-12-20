@@ -5,7 +5,8 @@ import ProcessRail from './ProcessRail.astro';
 import FaqBlock from './FaqBlock.astro';
 import FinalCta from './FinalCta.astro';
 import Schema from './Schema.astro';
-import { PROCESS_STEPS, SERVICES, SITE_URL } from '../consts';
+import RelatedGuides from './RelatedGuides.astro';
+import { AREA_GUIDES, PROCESS_STEPS, SERVICES, SITE_URL } from '../consts';
 
 interface Area {
 	slug: string;
@@ -91,6 +92,8 @@ const description = area.metaDescription;
 			<ProcessRail steps={[...PROCESS_STEPS]} />
 		</div>
 	</section>
+
+	{AREA_GUIDES[area.slug] && <RelatedGuides links={AREA_GUIDES[area.slug]} title={`Guides ${area.name} buyers ask about.`} />}
 
 	<FaqBlock entries={area.faq} eyebrow="Common questions" title={`Questions from ${area.name} clients.`} />
 

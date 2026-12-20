@@ -1,0 +1,24 @@
+---
+// Orewa hub page (21 Dec 2026). JJ's home town and his highest-intent local search
+// ("mortgage broker orewa"); links out to every GEO lever page and guide via AREA_GUIDES.
+import AreaPageBody from '../components/AreaPageBody.astro';
+import { ADVISER, AREAS, BUSINESS, GOOGLE_REVIEWS_URL, LICENSEE, STATS } from '../consts';
+
+const area = AREAS.find((a) => a.slug === 'orewa')!;
+---
+
+<AreaPageBody area={area}>
+	<section class="light" id="proof">
+		<div class="wrap">
+			<div class="kicker"><span class="eyebrow">Who you would be working with</span></div>
+			<h2 class="title">One adviser, start to settlement.</h2>
+			<ul class="related-guides">
+				<li><b>{STATS.lendersCompared}+</b> bank and non-bank lenders compared</li>
+				<li><b>{ADVISER.experienceYears} years</b> in finance: {ADVISER.commercialBankingYears} in commercial banking, {ADVISER.advisingYears} advising Kiwis on mortgages</li>
+				<li><b>{STATS.googleRating.toFixed(1)} stars</b> from {STATS.googleReviewCount} <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener">Google reviews</a></li>
+				<li><b>Based in Orewa</b> at {BUSINESS.address.street}, {BUSINESS.address.suburb} {BUSINESS.address.postcode}</li>
+				<li><b>{ADVISER.title}</b> ({ADVISER.fsp}) operating under {LICENSEE.name} ({LICENSEE.fsp})</li>
+			</ul>
+		</div>
+	</section>
+</AreaPageBody>

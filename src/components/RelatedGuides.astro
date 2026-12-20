@@ -1,0 +1,34 @@
+---
+// A list of internal links to related guides, areas and services.
+// Uses the same .related-guides style as the Silverdale and Whangaparāoa pages.
+interface Props {
+	links: readonly { href: string; label: string }[];
+	eyebrow?: string;
+	title?: string;
+	light?: boolean;
+	id?: string;
+}
+const { links, eyebrow = 'Read more', title = 'Guides people ask about next.', light = false, id = 'guides' } = Astro.props;
+const current = Astro.url.pathname;
+const shown = links.filter((l) => l.href !== current);
+---
+
+{
+	shown.length > 0 && (
+		<section class={light ? 'light' : undefined} id={id}>
+			<div class="wrap">
+				<div class="kicker"><span class="eyebrow">{eyebrow}</span></div>
+				<h2 class="title">{title}</h2>
+				<ul class="related-guides">
+					{shown.map((g) => (
+						<li>
+							<a href={g.href}>
+								{g.label} <span class="arrow">→</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}

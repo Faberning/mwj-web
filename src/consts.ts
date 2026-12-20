@@ -70,15 +70,15 @@ export const LICENSEE = {
 export const STATS = {
 	lendersCompared: 25,
 	googleRating: 5.0,
-	googleReviewCount: 47, // Google, checked 10 Nov 2026
+	googleReviewCount: 48, // Google Maps listing, checked 21 Dec 2026
 	feeToClient: 0,
 	settledVolume2025: 26,
 	settledVolume2025Label: '$26M+',
 };
 
-// JJ's adviser profile on the licensee's site. Google AI Mode cites it for "mortgages with jj",
-// so linking it from the Person node helps keep JJ apart from other brokers called JJ.
-export const LICENSEE_PROFILE_URL = 'https://mortgagedesign.co.nz/j-j-van-der-westhuizen/';
+// JJ on the licensee's site. His old profile /j-j-van-der-westhuizen/ returned 404 on 21 Dec 2026;
+// the About Us page lists him as "Mortgage Adviser", so the Person node links there instead.
+export const LICENSEE_PROFILE_URL = 'https://mortgagedesign.co.nz/about-us/';
 
 export const SAME_AS = [
 	'https://www.linkedin.com/in/jwest1977/',
@@ -322,8 +322,43 @@ export const SERVICES = [
 
 export const AREAS = [
 	{
+		slug: 'orewa',
+		metaDescription: 'JJ van der Westhuizen, Mortgage Adviser based in Orewa. First home, refinance, new build and investment lending across Orewa, Red Beach and the Hibiscus Coast.',
+		name: 'Orewa',
+		eyebrow: 'Orewa',
+		title: 'Mortgage adviser in Orewa.',
+		lede: 'I am based at 14 Nukumea Common in Orewa. I help first home buyers, families, refinancers, new build clients and investors from Orewa, Red Beach and Hatfields Beach, and across the Hibiscus Coast.',
+		whyLocal: 'Orewa is home, so I meet most clients here, over coffee on the main street or at your kitchen table. The Coast has a mix of beachside homes, older family houses and new subdivisions, and lenders look at each a little differently. People call what I do a mortgage broker or a mortgage adviser; in New Zealand it is the same job, and the law calls it a Mortgage Adviser.',
+		faq: [
+			{
+				question: 'Is there a local mortgage adviser in Orewa?',
+				answer: 'Yes. I am JJ van der Westhuizen, a Mortgage Adviser based at 14 Nukumea Common in Orewa. I work under the licence of Mortgage Design Limited (FSP752291). I can meet you locally or run the whole process remotely, whichever suits you.',
+			},
+			{
+				question: 'Is a mortgage broker the same as a mortgage adviser?',
+				answer: 'In New Zealand they usually describe the same job: someone who compares lenders and helps you apply for a home loan. "Mortgage adviser" is the term the law uses, because anyone giving mortgage advice must be licensed or work under a licensed Financial Advice Provider.',
+			},
+			{
+				question: 'How does a mortgage adviser get paid?',
+				answer: 'Lenders pay me a commission when your loan settles. If you go with a non-bank lender, a fee applies, and I will tell you upfront before any work starts. You can read exactly how I am paid on my Important Information page.',
+			},
+			{
+				question: 'Which areas around Orewa do you cover?',
+				answer: 'Orewa, Red Beach, Hatfields Beach, Silverdale, Millwater, Milldale, the Whangaparāoa Peninsula and the rest of the Hibiscus Coast, plus clients anywhere in New Zealand by phone and video.',
+			},
+			{
+				question: 'Can you help first home buyers in Orewa?',
+				answer: 'Yes. We work out what your deposit really looks like, from savings, KiwiSaver and any gifted funds, whether the Kāinga Ora First Home Loan could fit, and then get you to pre-approval so you can make an offer with confidence.',
+			},
+			{
+				question: 'How many lenders do you compare?',
+				answer: 'I compare 25+ bank and non-bank lenders. I explain why I am recommending a lender, and you always choose.',
+			},
+		],
+	},
+	{
 		slug: 'hibiscus-coast',
-		metaDescription: 'Mortgage Adviser based in Orewa, helping first home buyers, refinancers and investors across Orewa, Whangaparāoa and Silverdale. No fee when dealing with main banks.',
+		metaDescription: 'Mortgage Adviser based in Orewa, helping first home buyers, refinancers and investors across Orewa, Whangaparāoa and Silverdale.',
 		name: 'Hibiscus Coast',
 		eyebrow: 'Hibiscus Coast',
 		title: 'Your local mortgage adviser on the Hibiscus Coast.',
@@ -346,7 +381,7 @@ export const AREAS = [
 	},
 	{
 		slug: 'whangaparaoa',
-		metaDescription: 'Mortgage adviser for the Whangaparāoa Peninsula, from Red Beach and Stanmore Bay to Gulf Harbour and Army Bay. Based in Orewa. No fee when dealing with main banks.',
+		metaDescription: 'Mortgage adviser for the Whangaparāoa Peninsula, from Red Beach and Stanmore Bay to Gulf Harbour and Army Bay. Based in Orewa.',
 		name: 'Whangaparāoa',
 		eyebrow: 'Whangaparāoa Peninsula',
 		title: 'Mortgage adviser for the Whangaparāoa Peninsula.',
@@ -397,7 +432,7 @@ export const AREAS = [
 	},
 	{
 		slug: 'silverdale',
-		metaDescription: 'Mortgage adviser for Silverdale and Millwater, based just up the road in Orewa. First home, new build, self-employed and refinance advice. No fee when dealing with main banks.',
+		metaDescription: 'Mortgage adviser for Silverdale and Millwater, based just up the road in Orewa. First home, new build, self-employed and refinance advice.',
 		name: 'Silverdale and Millwater',
 		eyebrow: 'Silverdale and Millwater',
 		title: 'Mortgage adviser for Silverdale and Millwater.',
@@ -448,7 +483,7 @@ export const AREAS = [
 	},
 	{
 		slug: 'north-shore',
-		metaDescription: 'Mortgage advice for North Shore buyers and homeowners, from Albany to Devonport. First home, refinance, investment and new build. No fee when dealing with main banks.',
+		metaDescription: 'Mortgage advice for North Shore buyers and homeowners, from Albany to Devonport. First home, refinance, investment and new build.',
 		name: 'North Shore',
 		eyebrow: 'North Shore',
 		title: 'Mortgage advice for North Shore buyers and homeowners.',
@@ -684,3 +719,71 @@ export const PLATFORM_PROFILES = {
 	google: GOOGLE_REVIEWS_URL,
 	instagram: '',
 } as const;
+
+// Internal links that tie every guide, lever page, area and service together
+// (21 Dec 2026). Each lever article links to its siblings, the Orewa hub and a
+// service; area and service pages link back to the guides.
+export const GUIDE = {
+	deposit: { href: '/how-much-deposit-first-home-buyer-nz/', label: 'How much deposit do first home buyers really need in NZ?' },
+	brokerVsAdviser: { href: '/mortgage-broker-vs-mortgage-adviser-nz/', label: 'What is the difference between a mortgage broker and a mortgage adviser?' },
+	adviserCost: { href: '/how-do-mortgage-brokers-get-paid-nz-2/', label: 'How do mortgage advisers get paid, and is there a cost to you?' },
+	saExpats: { href: '/south-african-expats-mortgage-work-visa-nz/', label: 'Can South African expats on a work visa get a mortgage in NZ?' },
+	kiwisaverGift: { href: '/can-you-use-kiwisaver-and-gifted-deposit-together-first-home-2/', label: 'Can you use KiwiSaver and a gifted deposit together?' },
+	firstHomeLoan: { href: '/kainga-ora-first-home-loan-low-deposit-buyers-nz/', label: 'The Kāinga Ora First Home Loan for low-deposit buyers' },
+	investorDti: { href: '/how-much-can-you-borrow-property-investor-dti-rules/', label: 'How much can a property investor borrow under the DTI rules?' },
+	lvrDti: { href: '/what-is-the-difference-between-lvr-and-dti-rules-nz-mortgages-2026/', label: 'LVR and DTI rules: what is the difference?' },
+	declined: { href: '/what-happens-if-your-bank-declines-your-mortgage-application-nz/', label: 'What happens if your bank declines your mortgage application?' },
+	howLongFix: { href: '/how-long-should-i-fix-my-mortgage-for-in-2026-nz-mortgage-broker-guide/', label: 'How long should I fix my mortgage for?' },
+	split: { href: '/what-is-a-fixed-and-floating-split-and-which-is-better-in-2026/', label: 'Fixed and floating splits explained' },
+	refinance: { href: '/when-should-you-refinance-nz-mortgage-break-fees/', label: 'When should you refinance, and what about break fees?' },
+	payFaster: { href: '/how-to-structure-mortgage-pay-off-faster-nz/', label: 'How to structure your mortgage to pay it off faster' },
+	orewa: { href: '/orewa/', label: 'Mortgage adviser in Orewa' },
+	whangaparaoa: { href: '/whangaparaoa/', label: 'Mortgage adviser for the Whangaparāoa Peninsula' },
+	silverdale: { href: '/silverdale/', label: 'Mortgage adviser for Silverdale and Millwater' },
+	hibiscus: { href: '/hibiscus-coast/', label: 'Mortgage advice across the Hibiscus Coast' },
+	svcFirstHome: { href: '/services/first-home/', label: 'First home buyer mortgage advice' },
+	svcRefinance: { href: '/services/refinance/', label: 'Refinancing and refixing advice' },
+	svcInvestment: { href: '/services/investment/', label: 'Property investment lending' },
+	svcNewBuild: { href: '/services/new-build/', label: 'New build and construction finance' },
+} as const;
+
+type GuideLink = { href: string; label: string };
+const G = GUIDE;
+
+// The six GEO lever pages, in the order they went out.
+export const LEVER_GUIDES: GuideLink[] = [G.whangaparaoa, G.deposit, G.brokerVsAdviser, G.adviserCost, G.silverdale, G.saExpats];
+
+// Blog post slug -> related links shown under the article.
+export const POST_RELATED: Record<string, GuideLink[]> = {
+	'how-much-deposit-first-home-buyer-nz': [G.firstHomeLoan, G.kiwisaverGift, G.lvrDti, G.saExpats, G.svcFirstHome, G.orewa],
+	'mortgage-broker-vs-mortgage-adviser-nz': [G.adviserCost, G.declined, G.deposit, G.orewa, G.whangaparaoa, G.silverdale],
+	'how-do-mortgage-brokers-get-paid-nz-2': [G.brokerVsAdviser, G.declined, G.refinance, G.orewa, G.silverdale, G.whangaparaoa],
+	'south-african-expats-mortgage-work-visa-nz': [G.deposit, G.kiwisaverGift, G.declined, G.brokerVsAdviser, G.svcFirstHome, G.orewa],
+	'can-you-use-kiwisaver-and-gifted-deposit-together-first-home-2': [G.deposit, G.firstHomeLoan, G.saExpats, G.svcFirstHome, G.orewa],
+	'kainga-ora-first-home-loan-low-deposit-buyers-nz': [G.deposit, G.kiwisaverGift, G.lvrDti, G.svcFirstHome, G.orewa],
+	'how-much-can-you-borrow-property-investor-dti-rules': [G.lvrDti, G.howLongFix, G.split, G.svcInvestment, G.orewa],
+	'what-is-the-difference-between-lvr-and-dti-rules-nz-mortgages-2026': [G.investorDti, G.deposit, G.firstHomeLoan, G.svcInvestment, G.orewa],
+	'what-happens-if-your-bank-declines-your-mortgage-application-nz': [G.brokerVsAdviser, G.adviserCost, G.saExpats, G.svcFirstHome, G.orewa],
+	'how-long-should-i-fix-my-mortgage-for-in-2026-nz-mortgage-broker-guide': [G.split, G.refinance, G.payFaster, G.svcRefinance, G.orewa],
+	'what-is-a-fixed-and-floating-split-and-which-is-better-in-2026': [G.howLongFix, G.payFaster, G.refinance, G.svcRefinance, G.orewa],
+	'when-should-you-refinance-nz-mortgage-break-fees': [G.howLongFix, G.split, G.adviserCost, G.svcRefinance, G.orewa],
+	'how-to-structure-mortgage-pay-off-faster-nz': [G.split, G.howLongFix, G.refinance, G.svcRefinance, G.orewa],
+};
+
+// Service slug -> guides shown on the service page.
+export const SERVICE_GUIDES: Record<string, GuideLink[]> = {
+	'first-home': [G.deposit, G.kiwisaverGift, G.firstHomeLoan, G.saExpats, G.lvrDti, G.declined],
+	refinance: [G.refinance, G.howLongFix, G.split, G.payFaster, G.adviserCost],
+	investment: [G.investorDti, G.lvrDti, G.howLongFix, G.split],
+	'new-build': [G.deposit, G.firstHomeLoan, G.lvrDti, G.silverdale],
+};
+
+// Area slug -> guides for area pages that do not list their own.
+export const AREA_GUIDES: Record<string, GuideLink[]> = {
+	orewa: [...LEVER_GUIDES, G.kiwisaverGift, G.firstHomeLoan, G.declined, G.refinance, G.hibiscus],
+	'hibiscus-coast': [G.orewa, G.whangaparaoa, G.silverdale, G.deposit, G.brokerVsAdviser, G.adviserCost, G.saExpats],
+	'north-shore': [G.deposit, G.brokerVsAdviser, G.adviserCost, G.refinance, G.orewa],
+	rodney: [G.orewa, G.deposit, G.brokerVsAdviser, G.adviserCost, G.svcNewBuild],
+	'west-coast': [G.deposit, G.brokerVsAdviser, G.adviserCost, G.refinance, G.orewa],
+	'auckland-city': [G.deposit, G.brokerVsAdviser, G.adviserCost, G.investorDti, G.orewa],
+};

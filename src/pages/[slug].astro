@@ -5,7 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Schema from '../components/Schema.astro';
 import LeverRing from '../components/LeverRing.astro';
-import { SITE_URL } from '../consts';
+import RelatedGuides from '../components/RelatedGuides.astro';
+import { POST_RELATED, SITE_URL } from '../consts';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -59,6 +60,8 @@ const displayDate = pubDate.toLocaleDateString('en-NZ', { day: 'numeric', month:
 	</section>
 
 	<LeverRing slug={post.data.slug} videoTitle={title} />
+
+	<RelatedGuides links={POST_RELATED[post.data.slug] ?? []} title="Keep reading." light />
 
 	<FinalCta />
 
