@@ -1,6 +1,6 @@
 ---
 title: "How much deposit do first home buyers really need in NZ?"
-seoTitle: "How Much Deposit Do First Home Buyers Need in NZ?"
+seoTitle: "First Home Buyer Deposit NZ: How Much Do You Need?"
 description: "You may need less than a full standard deposit. Low-deposit lending, the First Home Loan, KiwiSaver, gifts, family guarantees and new builds explained."
 pubDate: 2026-10-19
 author: "JJ van der Westhuizen"
