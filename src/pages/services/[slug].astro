@@ -5,7 +5,9 @@ import ProcessRail from '../../components/ProcessRail.astro';
 import FaqBlock from '../../components/FaqBlock.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import Schema from '../../components/Schema.astro';
-import { PROCESS_STEPS, SERVICES, SITE_URL } from '../../consts';
+import RelatedGuides from '../../components/RelatedGuides.astro';
+import { GUIDE, PROCESS_STEPS, SERVICE_GUIDES, SITE_URL } from '../../consts';
+import { SERVICES } from '../../consts';
 
 export function getStaticPaths() {
 	return SERVICES.map((service) => ({
@@ -83,6 +85,8 @@ const description = service.metaDescription;
 			</div>
 		</div>
 	</section>
+
+	<RelatedGuides links={[...(SERVICE_GUIDES[service.slug] ?? []), GUIDE.orewa]} title="Guides for this step." light />
 
 	<FaqBlock entries={service.faq} eyebrow="Common questions" title={`Questions about ${service.name.toLowerCase()}.`} />
 

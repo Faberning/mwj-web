@@ -2,15 +2,16 @@
 import { Image, getImage } from 'astro:assets';
 import Schema from '../components/Schema.astro';
 import Base from '../layouts/Base.astro';
+import RelatedGuides from '../components/RelatedGuides.astro';
 import guideCover from '../assets/images/guide-cover.jpg';
 import heroSky from '../assets/images/hero-sky.jpg';
 import jjPortrait from '../assets/images/jj-portrait.jpg';
 import videoPoster from '../assets/images/video-poster.jpg';
-import { ADVISER, AREAS, BUSINESS, CONTACT_FORM_HREF, FAQ_ENTRIES, GOOGLE_REVIEWS_URL, STATS, VIDEO } from '../consts';
+import { ADVISER, AREAS, GUIDE, BUSINESS, CONTACT_FORM_HREF, FAQ_ENTRIES, GOOGLE_REVIEWS_URL, STATS, VIDEO } from '../consts';
 
 const title = 'Mortgages with JJ — First Home Buyers, Orewa & NZ-wide';
 const description =
-	'JJ van der Westhuizen, Mortgage Adviser in Orewa. First home, refinance, investment and new build across the Hibiscus Coast and NZ. No fee when dealing with main banks.';
+	'JJ van der Westhuizen, Mortgage Adviser in Orewa. First home, refinance, investment and new build lending across the Hibiscus Coast and New Zealand. 25+ lenders compared.';
 
 // Used as a full-bleed CSS background (hero + CTA band), so it goes through
 // getImage() directly rather than <Image /> — optimized once, reused twice.
@@ -511,6 +512,13 @@ const ctaBackground = `linear-gradient(rgba(31,45,61,.84),rgba(31,45,61,.93)),ur
 			</div>
 		</div>
 	</section>
+
+	<!-- GUIDES: links every lever article from the home page -->
+	<RelatedGuides
+		eyebrow="Guides"
+		title="Answers to the questions people ask first."
+		links={[GUIDE.deposit, GUIDE.brokerVsAdviser, GUIDE.adviserCost, GUIDE.saExpats, GUIDE.kiwisaverGift, GUIDE.firstHomeLoan, { href: '/blog/', label: 'All guides on the blog' }]}
+	/>
 
 	<!-- CTA BAND -->
 	<section

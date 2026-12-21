@@ -1,7 +1,7 @@
 ---
 title: "Can South African expats on a work visa get a mortgage in New Zealand?"
-seoTitle: "SA Expats on a Work Visa: Getting a Mortgage in NZ | Mortgages with JJ"
-description: "What South Africans on a work visa need to know about buying a home in NZ: the visa rules, how lenders look at your income, deposit and credit history, and what to prepare."
+seoTitle: "SA Expats on a Work Visa: Getting a Mortgage in NZ"
+description: "South Africans on a work visa can often buy a home in NZ. The visa rules, how lenders view your income, deposit and credit history, and what to prepare."
 pubDate: 2026-11-10
 author: "JJ van der Westhuizen"
 slug: "south-african-expats-mortgage-work-visa-nz"

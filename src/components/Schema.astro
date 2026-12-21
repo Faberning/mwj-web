@@ -5,6 +5,7 @@ import {
 	FAQ_ENTRIES,
 	LICENSEE,
 	LICENSEE_PROFILE_URL,
+	GOOGLE_REVIEWS_URL,
 	SAME_AS,
 	SITE_URL,
 	STATS,
@@ -85,6 +86,7 @@ const licensee = {
 	'@id': licenseeId,
 	name: LICENSEE.name,
 	identifier: LICENSEE.fsp,
+	url: 'https://mortgagedesign.co.nz/',
 };
 
 const person = {
@@ -106,6 +108,10 @@ if (includeBusiness) {
 		'@type': 'FinancialService',
 		'@id': businessId,
 		name: BUSINESS.name,
+		url: `${SITE_URL}/`,
+		logo: `${SITE_URL}/favicon.png`,
+		image: `${SITE_URL}/favicon.png`,
+		hasMap: GOOGLE_REVIEWS_URL,
 		description: `Mortgage Adviser ${ADVISER.name} — first home buyers, refinance, investment and new build across ${BUSINESS.address.suburb}, the Hibiscus Coast and all of New Zealand.`,
 		areaServed: BUSINESS.areaServed,
 		telephone: BUSINESS.phoneE164,
