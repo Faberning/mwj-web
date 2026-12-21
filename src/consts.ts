@@ -44,8 +44,30 @@ export const BUSINESS = {
 		postcode: '0931',
 		country: 'NZ',
 	},
-	areaServed: ['Orewa', 'Hibiscus Coast', 'Auckland', 'New Zealand'],
+	// Matches the Google Business Profile service area (read 21 Dec 2026), plus NZ-wide remote work.
+	areaServed: ['Orewa', 'Silverdale', 'Whangaparāoa', 'Hibiscus Coast', 'North Shore', 'Auckland', 'New Zealand'],
+	// Same hours as the Google Business Profile (read 21 Dec 2026): Mon to Sat, 8am to 8pm.
+	openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '20:00' },
 };
+
+// The 12 searches from the 21 Dec 2026 review (Keyword Planner NZ). Each one has a home page
+// on the site; titles, meta, schema and the Google Business Profile services are aligned to them.
+//  mortgage broker, mortgage advisor, mortgage broker near me, mortgage advisor near me -> /
+//  mortgage broker auckland, best mortgage broker auckland -> / and /auckland-city/
+//  mortgage broker north shore -> /north-shore/   mortgage broker orewa -> /orewa/
+//  first home loan, first home buyer mortgage -> /services/first-home/ (+ Kāinga Ora guide)
+//  first home buyer deposit -> deposit guide   mortgage broker cost -> how advisers get paid guide
+export const KNOWS_ABOUT = [
+	'Mortgage broker services',
+	'Mortgage advice',
+	'First home buyer mortgages',
+	'First home loans',
+	'Kāinga Ora First Home Loan',
+	'First home buyer deposits and KiwiSaver',
+	'Mortgage refinancing',
+	'Property investment lending',
+	'New build and construction loans',
+];
 
 export const ADVISER = {
 	name: 'JJ van der Westhuizen',
@@ -152,7 +174,8 @@ export const FAQ_ENTRIES = [
 export const SERVICES = [
 	{
 		slug: 'first-home',
-		metaDescription: 'First home buyer mortgage advice in Orewa and NZ-wide: deposit, KiwiSaver, the Kāinga Ora First Home Loan, pre-approval and settlement.',
+		seoTitle: 'First Home Buyer Mortgage & First Home Loan Advice | Mortgages with JJ',
+		metaDescription: 'First home buyer mortgage and first home loan advice in Orewa, Auckland and NZ-wide: your deposit, KiwiSaver, the Kāinga Ora First Home Loan and pre-approval.',
 		name: 'First Home Buyers',
 		serviceType: 'First home buyer mortgage advice',
 		eyebrow: 'First Home Buyers',
@@ -483,7 +506,7 @@ export const AREAS = [
 	},
 	{
 		slug: 'north-shore',
-		metaDescription: 'Mortgage advice for North Shore buyers and homeowners, from Albany to Devonport. First home, refinance, investment and new build.',
+		metaDescription: 'Mortgage broker for the North Shore, from Albany to Devonport. JJ, a Mortgage Adviser, compares 25+ lenders for first home, refinance, investment and new build.',
 		name: 'North Shore',
 		eyebrow: 'North Shore',
 		title: 'Mortgage advice for North Shore buyers and homeowners.',
@@ -552,7 +575,7 @@ export const AREAS = [
 	},
 	{
 		slug: 'auckland-city',
-		metaDescription: 'Mortgage advice for Auckland Central, from the CBD to Ponsonby and Mount Eden, including apartments and character homes. No fee when dealing with main banks.',
+		metaDescription: 'Mortgage broker for Auckland Central, from the CBD to Ponsonby and Mount Eden, including apartments and character homes. 25+ bank and non-bank lenders compared.',
 		name: 'Auckland Central',
 		eyebrow: 'Auckland Central',
 		title: 'Mortgage advice for Auckland Central buyers and homeowners.',

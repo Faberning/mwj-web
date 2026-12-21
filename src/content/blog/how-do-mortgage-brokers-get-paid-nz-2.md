@@ -1,6 +1,6 @@
 ---
 title: "How Do Mortgage Advisers Get Paid and Is There a Cost to the Borrower in NZ?"
-seoTitle: "How Do Mortgage Advisers Get Paid in NZ? | Mortgages with JJ"
+seoTitle: "Mortgage Broker Cost in NZ: How Advisers Get Paid | Mortgages with JJ"
 description: "Mortgage advisers in NZ are usually paid by the lender, not you. How commission works, whether it is cheaper than going to your bank, and what to ask upfront."
 pubDate: 2026-06-25
 updatedDate: 2026-11-13

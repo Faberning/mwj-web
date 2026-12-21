@@ -1,6 +1,6 @@
 ---
 title: "How does the Kainga Ora First Home Loan work for low deposit buyers in NZ?"
-seoTitle: "Kāinga Ora First Home Loan for Low Deposit Buyers in NZ"
+seoTitle: "First Home Loan NZ: Kāinga Ora for Low Deposit Buyers"
 description: "A government-backed scheme that lets eligible first home buyers purchase with a smaller deposit than standard bank lending. Eligibility, process, trade-offs."
 pubDate: 2026-06-22
 author: "JJ van der Westhuizen"
